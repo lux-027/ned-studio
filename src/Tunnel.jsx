@@ -22,12 +22,20 @@ const fade = (p, a, b, c, d) => clamp01((p - a) / (b - a)) * clamp01((d - p) / (
 const pAt = (i) => (START_Z + INTRO + i * GAP) / PATH_LEN;
 const HALF_WIN = (GAP / PATH_LEN) * 0.42;
 
+// dar ekranlarda (mobil/portre) ekranları merkeze topla + küçült
+const fits = (aspect) => ({
+  xFit: THREE.MathUtils.clamp(aspect / 1.5, 0.5, 1),
+  sFit: THREE.MathUtils.clamp(aspect / 0.95, 0.55, 1),
+});
+
 function Screen({ product, i }) {
   const tex = useTexture(product.cover);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
+  const { size } = useThree();
+  const { xFit, sFit } = fits(size.width / size.height);
 
-  const x = (i % 2 === 0 ? -1 : 1) * 3.55;
+  const x = (i % 2 === 0 ? -1 : 1) * 3.55 * xFit;
   const y = ((i % 3) - 1) * 0.35;
   const z = -(INTRO + i * GAP);
   const group = useRef();
@@ -41,7 +49,7 @@ function Screen({ product, i }) {
   });
 
   return (
-    <group ref={group} position={[x, y, z]}>
+    <group ref={group} position={[x, y, z]} scale={sFit}>
       <mesh position={[0, 0, -0.03]}>
         <planeGeometry args={[W + 0.16, H + 0.16]} />
         <meshBasicMaterial color="#0a0f18" />
@@ -69,6 +77,7 @@ function Screen({ product, i }) {
 function TitleText() {
   const mat = useRef();
   const mesh = useRef();
+  const { size } = useThree();
   const tex = useMemo(() => {
     const cv = document.createElement('canvas');
     cv.width = 2048; cv.height = 640;
@@ -98,6 +107,8 @@ function TitleText() {
     const t = smooth(clamp01(p / 0.31));
     const z = THREE.MathUtils.lerp(-55, 9, t);
     const rise = smooth(clamp01((t - 0.66) / 0.34));
+    const { sFit } = fits(size.width / size.height);
+    mesh.current.scale.setScalar(sFit);
     mesh.current.position.set(0, 0.3 + rise * 7.5, z);
     mat.current.opacity = fade(p, 0.004, 0.035, 0.27, 0.315);
   });
@@ -111,7 +122,7 @@ function TitleText() {
 }
 
 function TunnelRig() {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const look = useRef(new THREE.Vector3());
   const pos = useRef(new THREE.Vector3());
 
@@ -132,8 +143,9 @@ function TunnelRig() {
     const f = smooth(clamp01(fi - i0));
     // girişten ilk ekrana yumuşak geçiş rampası — ani x sıçraması yok
     const introW = smooth(clamp01(fi / 0.7));
-    const x0 = (i0 % 2 === 0 ? -1 : 1) * 3.55;
-    const x1 = (i1 % 2 === 0 ? -1 : 1) * 3.55;
+    const { xFit } = fits(size.width / size.height);
+    const x0 = (i0 % 2 === 0 ? -1 : 1) * 3.55 * xFit;
+    const x1 = (i1 % 2 === 0 ? -1 : 1) * 3.55 * xFit;
     const camX = THREE.MathUtils.lerp(x0 * 0.42, x1 * 0.42, f) * introW + Math.sin(p * Math.PI * 3) * 0.15 * introW;
     const camY = 0.15 + Math.sin(p * Math.PI * 2) * 0.2;
 
@@ -145,7 +157,7 @@ function TunnelRig() {
       const d = fi - s;
       const w = Math.exp(-(d * d) / (2 * 0.55 * 0.55));
       if (w < 0.001) continue;
-      wx += ((s % 2 === 0 ? -1 : 1) * 3.55) * w;
+      wx += ((s % 2 === 0 ? -1 : 1) * 3.55 * xFit) * w;
       wz += (-(INTRO + s * GAP)) * w;
       wsum += w;
     }
