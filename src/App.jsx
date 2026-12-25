@@ -126,6 +126,23 @@ export default function App() {
   const tunnelCv = useRef();
   const flashRef = useRef();
   const cvWrapRef = useRef();
+  const shareToast = useRef();
+
+  const shareSite = async () => {
+    const data = {
+      title: 'NED Studio — Dijital Ürün Stüdyosu',
+      text: 'Fikirden ürüne: web siteleri, uygulamalar ve AI araçları üreten bağımsız stüdyo.',
+      url: window.location.origin,
+    };
+    if (navigator.share) { try { await navigator.share(data); return; } catch { return; } }
+    try { await navigator.clipboard.writeText(data.url); } catch { /* yok */ }
+    const el = shareToast.current;
+    if (el) {
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+  };
 
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
@@ -238,6 +255,10 @@ export default function App() {
           <a href="#hakkimizda">Hakkımızda</a>
           <a href="#fikir">Fikrin Var mı?</a>
           <a href="#iletisim" className="nav-cta">İletişim</a>
+          <button className="nav-share" onClick={shareSite} title="Siteyi paylaş" aria-label="Siteyi paylaş">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            <span>Paylaş</span>
+          </button>
         </div>
       </nav>
 
@@ -454,6 +475,7 @@ export default function App() {
                 WhatsApp'tan Yaz <span>↗</span>
               </a>
               <a className="btn btn-ghost" href="#urunler">Ürünleri İncele</a>
+              <button className="btn btn-ghost" onClick={shareSite}>Siteyi Paylaş ↗</button>
             </div>
           </div>
         </section>
@@ -508,6 +530,8 @@ export default function App() {
           <div className="foot-copy">© 2026 NED Studio — Tüm hakları saklıdır.</div>
         </footer>
       </main>
+
+      <div ref={shareToast} className="share-toast">Link kopyalandı ✓</div>
     </>
   );
 }
