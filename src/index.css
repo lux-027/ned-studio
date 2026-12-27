@@ -84,6 +84,30 @@ body { background: var(--bg); color: var(--txt); overflow-x: hidden; }
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 .share-toast.show { opacity: 1; transform: translate(-50%, 0); }
+.nav-burger {
+  display: none; align-items: center; justify-content: center;
+  width: 36px; height: 36px; font-size: 17px; color: var(--txt);
+  background: rgba(225, 238, 255, 0.08);
+  border: 1px solid rgba(225, 238, 255, 0.24);
+  border-radius: 10px; cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.nav-menu {
+  position: fixed; top: 60px; right: 4vw; z-index: 55;
+  display: none; flex-direction: column; gap: 2px; min-width: 200px;
+  background: rgba(8, 14, 26, 0.92);
+  border: 1px solid rgba(225, 238, 255, 0.22);
+  border-radius: 16px; padding: 10px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+.nav-menu.open { display: flex; }
+.nav-menu a {
+  color: var(--txt); text-decoration: none; font-size: 14px;
+  padding: 11px 14px; border-radius: 10px; transition: background 0.2s;
+}
+.nav-menu a:hover { background: rgba(225, 238, 255, 0.1); }
+@media (max-width: 640px) { .nav-burger { display: inline-flex; } }
 .nav-cta {
   color: #04121f !important; background: var(--cyan);
   padding: 9px 20px; border-radius: 999px; font-weight: 600;
@@ -212,7 +236,7 @@ body { background: var(--bg); color: var(--txt); overflow-x: hidden; }
 .toast-sub span { color: #556f8a; }
 
 /* ---------- TUNNEL ---------- */
-.tunnel-space { position: relative; height: 560vh; }
+.tunnel-space { position: relative; height: 780vh; }
 .tunnel-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; z-index: 8; }
 .tunnel-cv { position: absolute; inset: 0; will-change: opacity, transform, filter; }
 .tunnel-cv canvas { position: absolute !important; inset: 0; }
