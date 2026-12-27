@@ -107,7 +107,10 @@ body { background: var(--bg); color: var(--txt); overflow-x: hidden; }
   padding: 11px 14px; border-radius: 10px; transition: background 0.2s;
 }
 .nav-menu a:hover { background: rgba(225, 238, 255, 0.1); }
-@media (max-width: 640px) { .nav-burger { display: inline-flex; } }
+@media (max-width: 640px) {
+  .nav-burger { display: inline-flex; }
+  .nav-cta { display: none; }
+}
 .nav-cta {
   color: #04121f !important; background: var(--cyan);
   padding: 9px 20px; border-radius: 999px; font-weight: 600;
