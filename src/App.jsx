@@ -416,7 +416,7 @@ export default function App() {
               ))}
             </div>
           </div>
-          <div className="grid">
+          <div className="grid prod-grid">
             {PRODUCTS.filter((p) => !p.client).map((p, i) => <ProductCard key={p.name} p={p} i={i} />)}
           </div>
           <div className="section-head client-head">
