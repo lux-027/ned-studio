@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import * as THREE from 'three';
 import { Canvas } from '@react-three/fiber';
 import Globe from './Globe';
 import Tunnel, { SCREENS, pAt, HALF_WIN, CAP_SHIFT } from './Tunnel';
 import SignalFeed from './SignalFeed';
-import { shared, tunnelShared } from './shared';
+import { shared, tunnelShared, LOW } from './shared';
 import { PRODUCTS, WORDS, CAT_COLORS, SERVICES, PROCESS, WHY, CONTACT, IDEA_STEPS } from './products';
 
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
@@ -128,6 +129,24 @@ export default function App() {
   const cvWrapRef = useRef();
   const shareToast = useRef();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [globeOn, setGlobeOn] = useState(true);
+  const [tunOn, setTunOn] = useState(false);
+
+  // dunya dokulari yuklenmeden sayfa acilmasin
+  useEffect(() => {
+    const TEX = ['/textures/earth-day-8k.jpg', '/textures/earth-night-8k.jpg', '/textures/earth-normal.jpg', '/textures/earth-specular.jpg', '/textures/earth-clouds.png'];
+    const t0 = performance.now();
+    let done = 0;
+    const finish = () => {
+      const wait = Math.max(0, 900 - (performance.now() - t0));
+      setTimeout(() => setReady(true), wait);
+    };
+    const tick = () => { if (++done === TEX.length) finish(); };
+    TEX.forEach((u) => new THREE.TextureLoader().load(u, tick, undefined, tick));
+    const fail = setTimeout(finish, 9000); // guvenlik: 9sn sonra ne olursa olsun ac
+    return () => clearTimeout(fail);
+  }, []);
 
   const shareSite = async () => {
     const data = {
@@ -159,6 +178,9 @@ export default function App() {
         const th = tunnelSpace.current.offsetHeight - window.innerHeight;
         tunnelShared.raw = Math.min(1, Math.max(0, (window.scrollY - top) / Math.max(1, th)));
       }
+      const tr = tunnelShared.raw;
+      setGlobeOn(tr <= 0.07);   // dunya gorunmuyorsa render'i durdur
+      setTunOn(tr > 0 && tr < 1); // tunel sadece ekrandayken render edilsin
       if (nav.current) nav.current.classList.toggle('scrolled', window.scrollY > 40);
     };
     onScroll();
@@ -244,6 +266,11 @@ export default function App() {
 
   return (
     <>
+      <div className={`loader${ready ? ' done' : ''}`}>
+        <img src="/logos/nedstudio.png" alt="NED Studio" className="loader-logo" />
+        <div className="loader-name">NED&nbsp;STUDIO</div>
+        <div className="loader-bar"><i /></div>
+      </div>
       <nav className="nav" ref={nav}>
         <a className="nav-brand" href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
           <img src="/logos/nedstudio.png" alt="NED Studio" />
@@ -275,7 +302,7 @@ export default function App() {
       </nav>
 
       <div className="canvas-wrap" id="top" ref={cvWrapRef}>
-        <Canvas camera={{ position: [-3.7, 2, 6.4], fov: 42, near: 0.01, far: 300 }} dpr={[1, 2.5]} gl={{ antialias: true }}>
+        <Canvas camera={{ position: [-3.7, 2, 6.4], fov: 42, near: 0.01, far: 300 }} dpr={LOW ? [1, 1.5] : [1, 2.5]} gl={{ antialias: !LOW, powerPreference: 'high-performance' }} frameloop={globeOn ? 'always' : 'never'}>
           <color attach="background" args={['#000000']} />
           <Globe />
         </Canvas>
@@ -351,7 +378,7 @@ export default function App() {
       <div ref={tunnelSpace} className="tunnel-space">
         <div className="tunnel-sticky">
           <div ref={tunnelCv} className="tunnel-cv" style={{ opacity: 0 }}>
-            <Canvas camera={{ position: [0, 0, 7.5], fov: 58, near: 0.1, far: 220 }} dpr={[1, 2]} gl={{ antialias: true }}>
+            <Canvas camera={{ position: [0, 0, 7.5], fov: 58, near: 0.1, far: 220 }} dpr={LOW ? [1, 1.4] : [1, 2]} gl={{ antialias: !LOW, powerPreference: 'high-performance' }} frameloop={tunOn ? 'always' : 'never'}>
               <color attach="background" args={['#02040a']} />
               <Tunnel />
             </Canvas>

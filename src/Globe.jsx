@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
+import { LOW } from './shared';
 import { EffectComposer, Bloom, Vignette, BrightnessContrast } from '@react-three/postprocessing';
 import { CITIES, TURKEY, latLngToVec3 } from './cities';
 import { shared } from './shared';
@@ -183,12 +184,12 @@ export default function Globe() {
   return (
     <>
       <CameraRig />
-      <Stars />
+      <Stars count={LOW ? 600 : 1400} />
       <ambientLight intensity={0.16} color={0x33415e} />
       <directionalLight intensity={0.62} color={0xcdd9ee} position={sunDir.clone().multiplyScalar(10)} />
       <hemisphereLight intensity={0.07} color={0x223148} groundColor={0x030509} />
       <mesh material={material}>
-        <sphereGeometry args={[1, 128, 128]} />
+        <sphereGeometry args={[1, LOW ? 96 : 128, LOW ? 96 : 128]} />
       </mesh>
       <mesh ref={cloudsRef} scale={1.008}>
         <sphereGeometry args={[1, 64, 64]} />

@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import { PRODUCTS } from './products';
-import { tunnelShared } from './shared';
+import { tunnelShared, LOW } from './shared';
 
 const SCREENS = PRODUCTS.filter((p) => !p.client);
 const GAP = 6.4;
@@ -174,7 +174,7 @@ function TunnelRig() {
 
 export default function Tunnel() {
   const dust = useMemo(() => {
-    const n = 500;
+    const n = LOW ? 220 : 500;
     const arr = new Float32Array(n * 3);
     const depth = INTRO + SCREENS.length * GAP + 12;
     for (let i = 0; i < n; i++) {
