@@ -1,7 +1,7 @@
 export const PRODUCTS = [
   { name: 'NedQR', cat: 'Web Aracı', desc: 'WiFi, kartvizit, IBAN, bio link — saniyeler içinde QR kod üretimi.', cover: '/covers/luxqr-new.png', link: 'https://luxqrpro.site' },
   { name: 'LuxSocial', cat: 'Web Aracı', desc: 'TikTok, Instagram, YouTube videolarını filigransız ve ücretsiz indirin.', cover: '/covers/luxsocial-new.png', link: 'https://luxsocialtr.com' },
-  { name: 'LuxWage', cat: 'Web Uygulaması', desc: 'Personel maaş, avans ve devamsızlık takip sistemi.', cover: '/covers/luxwage.png', link: 'https://luxwage.pro' },
+  { name: 'LuxWage', cat: 'Web Uygulaması', desc: 'Personel maaş, avans ve devamsızlık takip sistemi.', cover: '/covers/luxwage-new.png', link: 'https://luxwage.pro' },
   { name: 'LuxVision', cat: 'Masaüstü', desc: 'PC\'deki kasma ve takılmaları saniyeler içinde bulur, tek tıkla çözer.', cover: '/covers/luxvision-new.png', link: 'https://luxvision-tr.vercel.app' },
   { name: 'LuxConvert', cat: 'Web Aracı', desc: 'Resim, ses ve belge dosyalarını dönüştürme platformu.', cover: '/covers/luxconvert-new.png', link: 'https://lux-convert.vercel.app' },
   { name: 'MertMak', cat: 'Kurumsal Site', desc: 'Paketleme makinaları üreticisi kurumsal tanıtım sitesi.', cover: '/covers/mertmak-new.png', link: 'https://mertpaketleme.com', client: true },
