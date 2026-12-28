@@ -154,6 +154,8 @@ export default function Globe() {
 
   const sunDir = useMemo(() => new THREE.Vector3(-1.35, 0.62, 0.55).normalize(), []);
 
+  const timeU = useRef({ value: 0 });
+
   const material = useMemo(() => {
     [day, night, normal, specular].forEach((t) => {
       t.colorSpace = THREE.SRGBColorSpace;
@@ -174,10 +176,27 @@ export default function Globe() {
       emissive: new THREE.Color(0xffedc9),
       emissiveIntensity: 3.4,
     });
+
+    // sehir isiklarina canli titreme: hucre basina rastgele faz+hizli sinuse
+    m.onBeforeCompile = (sh) => {
+      sh.uniforms.uTime = timeU.current;
+      sh.fragmentShader = ('uniform float uTime;\n' + sh.fragmentShader).replace(
+        '#include <emissivemap_fragment>',
+        `#ifdef USE_EMISSIVEMAP
+          vec4 emissiveColor = texture2D( emissiveMap, vEmissiveMapUv );
+          float cell = floor(vEmissiveMapUv.x * 240.0) + floor(vEmissiveMapUv.y * 120.0) * 531.0;
+          float ph = fract(sin(cell * 12.9898) * 43758.5453) * 6.2831;
+          float sp = 0.5 + fract(sin(cell * 78.233) * 12543.11) * 2.6;
+          float flick = 0.74 + 0.34 * sin(uTime * sp + ph);
+          totalEmissiveRadiance *= emissiveColor.rgb * flick;
+        #endif`
+      );
+    };
     return m;
   }, [day, night, normal, specular]);
 
   useFrame((_, dt) => {
+    timeU.current.value += dt || 0.016;
     if (cloudsRef.current) cloudsRef.current.rotation.y += (dt || 0.016) * 0.009;
   });
 
