@@ -9,6 +9,7 @@ export const PRODUCTS = [
   { name: 'LuxNicker', cat: 'Web Aracı', desc: 'Oyun ve sosyal medya için şekilli nick, sembol ve emoji aracı.', cover: '/covers/luxnicker-real.png', link: null },
   { name: 'NedSnow', cat: 'Web Uygulaması', desc: 'Kendi yılbaşı şehrini kur — arkadaşların ağacını süslesin, notlar bıraksın.', cover: '/covers/nedsnow.png', link: 'https://nedsnow.vercel.app' },
   { name: 'CLK Makina', cat: 'Kurumsal Site', desc: 'Gıda paketleme makinaları üretici web sitesi.', cover: '/covers/clk-new.png', link: null, client: true },
+  { name: 'CAGON', cat: 'Kurumsal Site', desc: 'Güvenliğin yeni adı — kasa ve güvenlik ürünleri web sitesi.', cover: '/covers/cagon.png', link: 'https://cagon-kasa.vercel.app', client: true },
 ];
 
 export const WORDS = ['WEB TASARIM', 'UYGULAMA GELİŞTİRME', 'YAPAY ZEKÂ', 'İÇERİK & VİDEO'];
