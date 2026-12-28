@@ -652,7 +652,12 @@ footer { padding: 9vh 5vw 5vh; background: #020408; border-top: 1px solid var(--
 @media (max-width: 640px) {
   .nav-links a:not(.nav-cta) { display: none; }
   .hud { padding-left: 5vw; }
-  .hud-box { min-width: 0; width: min(330px, 88vw); padding: 20px 22px; }
+  .hud-box { min-width: 0; width: min(230px, 62vw); padding: 14px 16px; }
+  .hud-target { font-size: 26px; margin-top: 5px; }
+  .hud-coord { font-size: 10.5px; }
+  .hud-row { margin-top: 12px; font-size: 9.5px; gap: 18px; }
+  .hud-row .mono { font-size: 11px; }
+  .hud-bar { margin-top: 10px; }
   .live { padding: 12vh 5vw 0; }
   .live-left h2 { font-size: 28px; }
   .feed { right: 10px; left: 10px; bottom: 10px; width: auto; }
