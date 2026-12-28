@@ -291,13 +291,19 @@ export default function App() {
             {menuOpen ? '✕' : '☰'}
           </button>
         </div>
+        <div className={`nav-dim${menuOpen ? ' open' : ''}`} onClick={() => setMenuOpen(false)} />
         <div className={`nav-menu${menuOpen ? ' open' : ''}`}>
+          <div className="nav-menu-head">MENÜ</div>
           <a href="#hizmetler" onClick={() => setMenuOpen(false)}>Hizmetler</a>
           <a href="#urunler" onClick={() => setMenuOpen(false)}>Ürünler</a>
           <a href="#surec" onClick={() => setMenuOpen(false)}>Süreç</a>
           <a href="#hakkimizda" onClick={() => setMenuOpen(false)}>Hakkımızda</a>
           <a href="#fikir" onClick={() => setMenuOpen(false)}>Fikrin Var mı?</a>
           <a href="#iletisim" onClick={() => setMenuOpen(false)}>İletişim</a>
+          <button className="nav-menu-share" onClick={() => { setMenuOpen(false); shareSite(); }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+            Siteyi Paylaş
+          </button>
         </div>
       </nav>
 
