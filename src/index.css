@@ -185,11 +185,15 @@ body { background: var(--bg); color: var(--txt); overflow-x: hidden; }
   background: rgba(225, 238, 255, 0.12); overflow: hidden;
 }
 .loader-bar i {
-  display: block; width: 42%; height: 100%; border-radius: 2px;
+  display: block; width: 0; height: 100%; border-radius: 2px;
   background: linear-gradient(90deg, #59d9ff, #a78bfa, #f472b6);
-  animation: lslide 1.15s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.7);
+  transition: width 0.35s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
-@keyframes lslide { 0% { transform: translateX(-110%); } 100% { transform: translateX(285%); } }
+.loader-pct {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.25em;
+  color: var(--muted); margin-top: -8px;
+}
 @media (max-width: 640px) {
   .nav-burger { display: inline-flex; }
   .nav-cta { display: none; }

@@ -130,6 +130,7 @@ export default function App() {
   const shareToast = useRef();
   const [menuOpen, setMenuOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const [loadPct, setLoadPct] = useState(0);
   const [globeOn, setGlobeOn] = useState(true);
   const [tunOn, setTunOn] = useState(false);
 
@@ -139,10 +140,11 @@ export default function App() {
     const t0 = performance.now();
     let done = 0;
     const finish = () => {
+      setLoadPct(100);
       const wait = Math.max(0, 900 - (performance.now() - t0));
       setTimeout(() => setReady(true), wait);
     };
-    const tick = () => { if (++done === TEX.length) finish(); };
+    const tick = () => { ++done === TEX.length ? finish() : setLoadPct(Math.round((done / TEX.length) * 100)); };
     TEX.forEach((u) => new THREE.TextureLoader().load(u, tick, undefined, tick));
     const fail = setTimeout(finish, 9000); // guvenlik: 9sn sonra ne olursa olsun ac
     return () => clearTimeout(fail);
@@ -269,7 +271,8 @@ export default function App() {
       <div className={`loader${ready ? ' done' : ''}`}>
         <img src="/logos/nedstudio.png" alt="NED Studio" className="loader-logo" />
         <div className="loader-name">NED&nbsp;STUDIO</div>
-        <div className="loader-bar"><i /></div>
+        <div className="loader-bar"><i style={{ width: `${loadPct}%` }} /></div>
+        <div className="loader-pct">{loadPct}%</div>
       </div>
       <nav className="nav" ref={nav}>
         <a className="nav-brand" href="#top" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
