@@ -6,7 +6,7 @@ export const PRODUCTS = [
   { name: 'LuxConvert', cat: 'Web Aracı', desc: 'Resim, ses ve belge dosyalarını dönüştürme platformu.', cover: '/covers/luxconvert-new.png', link: 'https://lux-convert.vercel.app' },
   { name: 'MertMak', cat: 'Kurumsal Site', desc: 'Paketleme makinaları üreticisi kurumsal tanıtım sitesi.', cover: '/covers/mertmak-new.png', link: 'https://mertpaketleme.com', client: true },
   { name: 'LuxDues', cat: 'Web Uygulaması', desc: 'Çoklu bina destekli site ve aidat takip yönetim sistemi.', cover: '/covers/luxdues-new.png', link: 'https://lux-dues.vercel.app' },
-  { name: 'NickNed', cat: 'Web Aracı', desc: 'Oyun ve sosyal medya için şekilli nick, sembol ve emoji aracı.', cover: '/covers/nickned.png', link: 'https://lux-nicker.vercel.app' },
+  { name: 'NickNed', cat: 'Web Aracı', desc: 'Oyun ve sosyal medya için şekilli nick, sembol ve emoji aracı.', cover: '/covers/nickned.png', link: 'https://nickned.vercel.app' },
   { name: 'NedSnow', cat: 'Web Uygulaması', desc: 'Kendi yılbaşı şehrini kur — arkadaşların ağacını süslesin, notlar bıraksın.', cover: '/covers/nedsnow.png', link: 'https://nedsnow.vercel.app' },
   { name: 'CLK Makina', cat: 'Kurumsal Site', desc: 'Gıda paketleme makinaları üretici web sitesi.', cover: '/covers/clk-new.png', link: null, client: true },
   { name: 'CAGON', cat: 'Kurumsal Site', desc: 'Güvenliğin yeni adı — kasa ve güvenlik ürünleri web sitesi.', cover: '/covers/cagon.png', link: 'https://cagon-kasa.vercel.app', client: true },
